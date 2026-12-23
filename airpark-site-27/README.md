@@ -9,8 +9,12 @@ static host.
 | File | What it is |
 | --- | --- |
 | `index.html` | Home page: hero, trust strip, services, site work specialty ("We own the iron"), project gallery with lightbox, how it works, team, Google review band, FAQ, quote form |
-| `bathroom-remodel.html` | Bathroom remodel project page (New York), before and after. Set to `noindex` until Dave confirms the job details (the homeowner has OKed it); then delete the robots line in its head. |
+| `bathroom-remodel.html` | Bathroom remodel project page (Rochester, NY), before and after. Dave confirmed the details: about two weeks, all done by Airpark. |
+| `attic-room.html` | Attic turned into a bedroom and playroom (Rochester, NY). The latest photos show it ready for paint; swap in finished photos when Dave sends them. |
+| `tree-work.html` | Tree removal and trimming (Eutawville, SC). |
 | `neighbor.html` | Landing page for the "We're Working On Your Street" door hanger program. Point future door hanger and yard sign QR codes at `/neighbor` so scans can be counted. It is set to `noindex` so it stays out of search results. |
+
+Every page is set to `noindex` while this is a demo. At launch, delete the robots line in the head of each page except `neighbor.html`.
 
 ## Preview locally
 
