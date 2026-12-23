@@ -9,6 +9,7 @@ static host.
 | File | What it is |
 | --- | --- |
 | `index.html` | Home page: hero, trust strip, services, site work specialty ("We own the iron"), project gallery with lightbox, how it works, team, Google review band, FAQ, quote form |
+| `bathroom-remodel.html` | Bathroom remodel project page (New York), before and after. Set to `noindex` until Dave confirms the job details (the homeowner has OKed it); then delete the robots line in its head. |
 | `neighbor.html` | Landing page for the "We're Working On Your Street" door hanger program. Point future door hanger and yard sign QR codes at `/neighbor` so scans can be counted. It is set to `noindex` so it stays out of search results. |
 
 ## Preview locally
