@@ -408,3 +408,27 @@ section { padding: 96px 0; }
   .project-hero::before { background: linear-gradient(0deg, rgba(10,10,10,.94) 0%, rgba(10,10,10,.78) 48%, rgba(10,10,10,.1) 100%); }
   .video-toggle { top: 16px; bottom: auto; right: 16px; }
 }
+
+/* Equipment fleet on the home page */
+.fleet { margin-top: 64px; }
+.fleet h3, .project-cards-title { font-size: 2rem; margin-bottom: 20px; }
+
+/* Links to full project pages */
+.project-cards-title { margin-top: 56px; }
+.project-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.project-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 2px 14px rgba(0,0,0,.07); }
+.project-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s ease; }
+.project-card:hover img { transform: scale(1.03); }
+.project-card-body { position: relative; display: block; padding: 18px 22px 22px; border-top: 5px solid var(--gold); background: #fff; }
+.project-card-body b { display: block; font-family: var(--head); font-size: 1.6rem; line-height: 1.15; text-transform: uppercase; }
+.project-card-body span { color: var(--muted); }
+
+/* Tree work page */
+.build-steps.three { grid-template-columns: repeat(3, 1fr); }
+.tree-truck { align-items: center; }
+.tree-truck img { width: 100%; border-radius: var(--radius); }
+.tree-truck .lead { margin-bottom: 26px; }
+@media (max-width: 760px) {
+  .project-cards, .build-steps.three { grid-template-columns: 1fr; }
+  .build-steps.three img { aspect-ratio: 4 / 3; }
+}
