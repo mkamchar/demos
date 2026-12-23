@@ -424,11 +424,13 @@ section { padding: 96px 0; }
 .project-card-body span { color: var(--muted); }
 
 /* Tree work page */
-.build-steps.three { grid-template-columns: repeat(3, 1fr); }
-.tree-truck { align-items: center; }
-.tree-truck img { width: 100%; border-radius: var(--radius); }
-.tree-truck .lead { margin-bottom: 26px; }
+.tree-jobs { display: grid; gap: 56px; }
+.tree-job { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+.tree-job img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.tree-jobs .tree-job:nth-child(even) img { order: 2; }
+.tree-job .btn { margin-top: 26px; }
 @media (max-width: 760px) {
-  .project-cards, .build-steps.three { grid-template-columns: 1fr; }
-  .build-steps.three img { aspect-ratio: 4 / 3; }
+  .project-cards { grid-template-columns: 1fr; }
+  .tree-job { grid-template-columns: 1fr; gap: 24px; }
+  .tree-jobs .tree-job:nth-child(even) img { order: 0; }
 }
