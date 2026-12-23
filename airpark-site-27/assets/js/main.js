@@ -80,3 +80,38 @@
     });
   }
 })();
+
+// Featured remodel: fades between before and after on a timer, on hover, or by tapping
+(function () {
+  var frame = document.getElementById('remodel-fade');
+  if (!frame) return;
+  var tabs = frame.querySelectorAll('.fade-tabs button');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = null, inView = false, held = false, chosen = still;
+  function isAfter() { return frame.classList.contains('show-after'); }
+  function show(after) {
+    frame.classList.toggle('show-after', after);
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', String((t.dataset.side === 'after') === after)); });
+  }
+  function run() {
+    clearInterval(timer);
+    if (inView && !held && !chosen) timer = setInterval(function () { show(!isAfter()); }, 3500);
+  }
+  // Hovering fades to the other photo and holds it until the mouse leaves
+  frame.addEventListener('pointerenter', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    held = true; if (!chosen) show(!isAfter()); run();
+  });
+  frame.addEventListener('pointerleave', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    held = false; run();
+  });
+  // Clicking or tapping picks a photo and stops the timer
+  frame.addEventListener('click', function (e) {
+    var tab = e.target.closest('button');
+    chosen = true; show(tab ? tab.dataset.side === 'after' : !isAfter()); run();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { inView = en[en.length - 1].isIntersecting; run(); }, { threshold: 0.4 }).observe(frame);
+  } else { inView = true; run(); }
+})();
