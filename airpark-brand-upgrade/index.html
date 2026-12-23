@@ -138,26 +138,54 @@
         <div>
           <span class="eyebrow rv">Business cards</span>
           <h2 class="rv d1">Cards that<br><em>close the loop.</em></h2>
-          <p class="sub rv d2">One shared front, a back for each of the team. Every card scans straight to the new website.</p>
+          <p class="sub rv d2" data-card-note>Two looks to choose from. The concrete card follows Dave's current card, now brighter, with a bigger address and his cell instead of the desk phone. Every card scans straight to the new website.</p>
+          <div class="views card-styles rv d3" role="group" aria-label="Card style">
+            <button class="on" type="button" data-style="concrete">Concrete &middot; vertical</button>
+            <button type="button" data-style="classic">Classic &middot; horizontal</button>
+          </div>
           <div class="tabs people rv d3" style="justify-content:flex-start">
-            <button class="on" data-src="https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-card-tony.jpg" data-alt="Business card back, Tony DiChario, President">Tony</button>
-            <button data-src="https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-card-dave.jpg" data-alt="Business card back, Dave DeGrande, Manager">Dave</button>
-            <button data-src="https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-card-brandon.jpg" data-alt="Business card back, Brandon Kaluza, Construction Supervisor">Brandon</button>
+            <button type="button" data-person="tony">Tony</button>
+            <button class="on" type="button" data-person="dave">Dave</button>
+            <button type="button" data-person="brandon">Brandon</button>
           </div>
           <div class="actions rv d4">
-            <button class="btn btn-ghost zoomable" type="button"><img src="https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-mockup-business-cards.jpg" alt="Business card mockup" hidden>See the mockup</button>
+            <button class="btn btn-ghost zoomable" type="button" data-card-mockup><img src="img/airpark-mockup-business-cards-vertical.jpg" alt="Concrete business card mockup" hidden>See the mockup</button>
           </div>
         </div>
         <div class="rv d2">
-          <div class="card-wrap">
+          <div class="card-wrap tall">
             <button class="card3d" type="button" aria-label="Flip the business card">
-              <span class="face front"><img src="https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-card-front.jpg" alt="Business card front with the Airpark logo"></span>
-              <span class="face back"><img src="https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-card-tony.jpg" alt="Business card back, Tony DiChario, President"></span>
+              <span class="face front"><img src="img/airpark-card-v-dave.jpg" alt="Concrete business card, Dave DeGrande, Manager"></span>
+              <span class="face back"><img src="img/airpark-card-v-qr.jpg" alt="Concrete business card back with the Airpark QR code"></span>
             </button>
           </div>
           <p class="flip-hint">Tap the card to flip it.</p>
         </div>
       </div>
+      <script type="application/json" id="card-sets">{
+        "concrete": {
+          "tall": true,
+          "personSide": "front",
+          "shared": {"src": "img/airpark-card-v-qr.jpg", "alt": "Concrete business card back with the Airpark QR code"},
+          "mockup": {"src": "img/airpark-mockup-business-cards-vertical.jpg", "alt": "Concrete business card mockup"},
+          "people": {
+            "tony": {"src": "img/airpark-card-v-tony.jpg", "alt": "Concrete business card, Tony DiChario, President"},
+            "dave": {"src": "img/airpark-card-v-dave.jpg", "alt": "Concrete business card, Dave DeGrande, Manager"},
+            "brandon": {"src": "img/airpark-card-v-brandon.jpg", "alt": "Concrete business card, Brandon Kaluza, Construction Supervisor"}
+          }
+        },
+        "classic": {
+          "tall": false,
+          "personSide": "back",
+          "shared": {"src": "https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-card-front.jpg", "alt": "Business card front with the Airpark logo"},
+          "mockup": {"src": "https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-mockup-business-cards.jpg", "alt": "Business card mockup"},
+          "people": {
+            "tony": {"src": "https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-card-tony.jpg", "alt": "Business card back, Tony DiChario, President"},
+            "dave": {"src": "https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-card-dave.jpg", "alt": "Business card back, Dave DeGrande, Manager"},
+            "brandon": {"src": "https://mkamchar.github.io/amchar-media/2026/12/airpark-brand/airpark-card-brandon.jpg", "alt": "Business card back, Brandon Kaluza, Construction Supervisor"}
+          }
+        }
+      }</script>
     </section>
 
     <!-- 7. Website -->

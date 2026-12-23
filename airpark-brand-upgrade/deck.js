@@ -106,19 +106,41 @@
     });
   });
 
-  // Business card: click to flip, people buttons swap the back
+  // Business cards: style buttons pick the card set, people buttons pick whose card, click flips
   var card = document.querySelector('.card3d');
-  if (card) {
+  var setsEl = document.getElementById('card-sets');
+  if (card && setsEl) {
+    var sets = JSON.parse(setsEl.textContent);
+    var cs = { style: 'concrete', person: 'dave' };
+    var wrap = card.closest('.card-wrap');
+    var frontImg = card.querySelector('.front img'), backImg = card.querySelector('.back img');
+    var mock = document.querySelector('[data-card-mockup] img');
+    var setImg = function (img, d) { if (img.getAttribute('src') !== d.src) img.src = d.src; img.alt = d.alt; };
+    var renderCard = function () {
+      var set = sets[cs.style];
+      wrap.classList.toggle('tall', !!set.tall);
+      var person = set.people[cs.person];
+      if (set.personSide === 'front') { setImg(frontImg, person); setImg(backImg, set.shared); }
+      else { setImg(frontImg, set.shared); setImg(backImg, person); }
+      if (mock) setImg(mock, set.mockup);
+      document.querySelectorAll('.card-styles button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-style') === cs.style); });
+      document.querySelectorAll('.people button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-person') === cs.person); });
+    };
     card.addEventListener('click', function () { card.classList.toggle('flipped'); });
-    var backImg = card.querySelector('.back img');
+    document.querySelectorAll('.card-styles button').forEach(function (b) {
+      b.addEventListener('click', function () { cs.style = b.getAttribute('data-style'); card.classList.remove('flipped'); renderCard(); });
+    });
     document.querySelectorAll('.people button').forEach(function (b) {
       b.addEventListener('click', function () {
-        backImg.src = b.getAttribute('data-src');
-        backImg.alt = b.getAttribute('data-alt');
-        card.classList.add('flipped');
-        document.querySelectorAll('.people button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        cs.person = b.getAttribute('data-person');
+        card.classList.toggle('flipped', sets[cs.style].personSide === 'back');
+        renderCard();
       });
     });
+    Object.keys(sets).forEach(function (k) {
+      var st = sets[k]; [st.shared].concat(Object.keys(st.people).map(function (p) { return st.people[p]; })).forEach(function (d) { var i = new Image(); i.src = d.src; });
+    });
+    renderCard();
   }
 
   // Lightbox for zoomable images

@@ -156,7 +156,11 @@ body.on-light .dots button:not(.on) { border-color: rgba(18,18,18,.4); mix-blend
 .viewer.flat img { object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
 
 /* Business card flip */
-.card-wrap { perspective: 1600px; width: min(100%, 560px); margin: 0 auto; }
+.card-wrap { perspective: 1600px; width: min(100%, 560px); margin: 0 auto; transition: width .5s var(--ease); }
+.card-wrap.tall { width: min(100%, 300px, calc((100svh - 230px) * 600 / 1050)); }
+.card-wrap.tall .card3d { aspect-ratio: 600 / 1050; }
+.card-styles { margin-top: 26px; }
+.card-styles + .people { margin-top: 12px; }
 .card3d { position: relative; aspect-ratio: 1050 / 600; transform-style: preserve-3d; transition: transform .9s var(--ease); cursor: pointer; border: 0; padding: 0; background: none; width: 100%; }
 .card3d.flipped { transform: rotateY(180deg); }
 .card3d .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; overflow: hidden; box-shadow: 0 34px 60px -26px rgba(0,0,0,.9); }
@@ -231,3 +235,5 @@ body.on-light .dots button:not(.on) { border-color: rgba(18,18,18,.4); mix-blend
   .rv { opacity: 1; transform: none; transition: none; }
   .bg-photo img, .card3d, .viewer img { transition: none; }
 }
+
+@media (max-width: 560px) { .card-wrap.tall { width: min(100%, 250px); } }
