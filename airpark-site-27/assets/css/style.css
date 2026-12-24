@@ -443,3 +443,10 @@ section { padding: 96px 0; }
   .build-steps.three { grid-template-columns: 1fr; }
   .build-steps.three img { aspect-ratio: 4 / 3; }
 }
+
+/* Three upright remodel photos under the job gallery */
+.gallery-trio { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 440px; }
+@media (max-width: 760px) {
+  .gallery-trio { grid-template-columns: 1fr 1fr; grid-auto-rows: 230px; }
+  .gallery-trio figure:first-child { grid-column: span 2; grid-row: span 1; }
+}
