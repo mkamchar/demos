@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body>
   <header class="site-header">
@@ -23,16 +23,21 @@
   </header>
 
   <main>
-    <section class="dark project-top">
-      <div class="wrap project-top-grid">
-        <div>
+    <section class="dark project-top project-hero">
+      <video class="project-hero-video" style="object-position:50% 50%" poster="assets/img/attic-hero-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+        <source src="assets/video/attic-progress.mp4" type="video/mp4">
+      </video>
+      <div class="wrap">
+        <div class="project-hero-text">
           <span class="eyebrow">Project &nbsp;·&nbsp; Attic conversion</span>
           <h1>From attic<br><span>to bedroom.</span></h1>
           <p class="lead">Bare rafters and loose insulation, made into a bedroom and playroom. All done by Airpark.</p>
           <a class="btn btn-gold" href="./#contact">Plan your remodel</a>
         </div>
-        <img src="assets/img/attic-after-door.jpg" alt="Attic room with finished drywall, a new door and a ceiling fan with light">
       </div>
+      <button class="video-toggle" type="button" aria-label="Pause background video" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="icon-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="icon-play" d="M8 5v14l11-7z"/></svg>
+      </button>
     </section>
     <div class="stripe" aria-hidden="true"></div>
 
@@ -93,5 +98,28 @@
     <a href="tel:+18542691064">Call now</a>
     <a href="./#contact">Get a quote</a>
   </nav>
+  <script>
+    (function () {
+      var video = document.querySelector('.project-hero-video');
+      var button = document.querySelector('.video-toggle');
+      if (!video || !button) return;
+      function update() {
+        button.classList.toggle('is-paused', video.paused);
+        button.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
+      }
+      function play() {
+        var started = video.play();
+        if (started) started.catch(update);
+      }
+      video.muted = true;
+      video.addEventListener('play', update);
+      video.addEventListener('pause', update);
+      button.addEventListener('click', function () { if (video.paused) play(); else video.pause(); });
+      button.hidden = false;
+      update();
+      // Visitors who ask for less motion see the still image until they press play.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+    })();
+  </script>
 </body>
 </html>
