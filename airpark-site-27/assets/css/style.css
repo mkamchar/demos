@@ -450,3 +450,20 @@ section { padding: 96px 0; }
   .gallery-trio { grid-template-columns: 1fr 1fr; grid-auto-rows: 230px; }
   .gallery-trio figure:first-child { grid-column: span 2; grid-row: span 1; }
 }
+
+/* Range and server room pages, five project cards */
+.wide-photo { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 62%; border-radius: var(--radius); margin-bottom: 32px; }
+.build-steps.two { grid-template-columns: 1fr 1fr; }
+.build-steps.two img { aspect-ratio: 4 / 3; }
+.ba-pair.ba-wide img { aspect-ratio: 4 / 3; }
+@media (min-width: 761px) {
+  .project-cards.five { grid-template-columns: repeat(6, 1fr); }
+  .project-cards.five .project-card { grid-column: span 2; }
+  .project-cards.five .project-card:nth-child(n+4) { grid-column: span 3; }
+  .project-cards.five .project-card:nth-child(n+4) img { aspect-ratio: 2 / 1; }
+}
+@media (max-width: 760px) {
+  .build-steps.two { grid-template-columns: 1fr; }
+  .wide-photo { aspect-ratio: 4 / 3; }
+  .ba-pair.ba-wide { grid-template-columns: 1fr; }
+}
